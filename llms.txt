@@ -1,0 +1,14 @@
+# hw-kit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [hw-kit](https://docs.rs/hw-kit): v?, 
+
+## Docs
+
+- [hw-kit site](https://hw-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/hw-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
