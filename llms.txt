@@ -1,10 +1,10 @@
 # hw-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Hardware topology and control for Rust: CPU/NUMA discovery, core pinning, NUMA binding, hugepage reservation (Linux). Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [hw-kit](https://docs.rs/hw-kit): v?, 
+- [hw-kit](https://docs.rs/hw-kit): v0.1.1, Hardware topology and control for Rust: CPU/NUMA discovery, core pinning, NUMA binding, hugepage reservation (Linux)
 
 ## Docs
 
