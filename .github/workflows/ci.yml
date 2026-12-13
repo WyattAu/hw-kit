@@ -31,6 +31,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   quality:
     uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@024f2b5fc013a77316077cea58c9820d1bbfdd28 # main @ 2026-10-03
@@ -46,6 +49,7 @@ jobs:
   miri-parse:
     name: miri (pure-std sysfs/proc parsing)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
@@ -63,6 +67,7 @@ jobs:
   musl:
     name: linux-musl build + test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -87,6 +92,7 @@ jobs:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -111,6 +117,7 @@ jobs:
     # bans job.
     name: dependency tree is libc-only (REQ-HW-006)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -136,6 +143,7 @@ jobs:
     # job shows as an honest `skipped`, so the run can complete green.
     name: self-hosted runner present?
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       actions: read
     outputs:
@@ -163,6 +171,7 @@ jobs:
     if: needs.runner-check.outputs.available == 'true'
     name: hardware paths (self-hosted runner)
     runs-on: [self-hosted, linux]
+    timeout-minutes: 30
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
