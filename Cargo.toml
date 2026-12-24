@@ -76,3 +76,6 @@ lto = "fat"
 codegen-units = 1
 strip = true
 panic = "abort"
+
+[profile.test]
+overflow-checks = true
