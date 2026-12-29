@@ -48,10 +48,6 @@ criteria = "safe-to-run"
 version = "0.10.2"
 criteria = "safe-to-run"
 
-[[exemptions.cpufeatures]]
-version = "0.3.1"
-criteria = "safe-to-run"
-
 [[exemptions.equivalent]]
 version = "1.0.3"
 criteria = "safe-to-run"
@@ -120,10 +116,6 @@ criteria = "safe-to-run"
 version = "0.10.1"
 criteria = "safe-to-run"
 
-[[exemptions.rand_xorshift]]
-version = "0.5.0"
-criteria = "safe-to-run"
-
 [[exemptions.regex-syntax]]
 version = "0.8.11"
 criteria = "safe-to-run"
@@ -134,18 +126,6 @@ criteria = "safe-to-run"
 
 [[exemptions.rusty-fork]]
 version = "0.3.1"
-criteria = "safe-to-run"
-
-[[exemptions.serde]]
-version = "1.0.229"
-criteria = "safe-to-run"
-
-[[exemptions.serde_core]]
-version = "1.0.229"
-criteria = "safe-to-run"
-
-[[exemptions.serde_derive]]
-version = "1.0.229"
 criteria = "safe-to-run"
 
 [[exemptions.syn]]
