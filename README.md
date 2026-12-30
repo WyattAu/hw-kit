@@ -54,10 +54,14 @@ the platform is part of the contract, not an accident.
 | `numa` | no|| `libc` | `numa_bind_region` (raw, `unsafe`), `alloc_on_node`, `alloc_preferred_on`, `NodeRegion`, `NumaPolicy`, `NodeSet` |
 | `hugepage` | no|| `libc` | `hugepage_reserve`, `HugeRegion`, `HugeSize` |
 
-REQ-HW-006: `libc` is the only runtime dependency, and the default feature
-set builds with **zero** dependencies. CI asserts the tree
-(`deps-are-libc-only` job: all features → exactly `libc`; default features
-→ nothing).
+REQ-HW-006: the runtime dependency surface is `libc` plus **estate leaf
+crates with zero transitive dependencies** (currently one:
+`units-kit` 0.2 — the estate's unit-constants home, itself
+zero-dependency and `no_std`; adopted 2026-12-28 per the estate
+dogfood doctrine), and the default feature set builds with **zero**
+dependencies beyond that. CI asserts the tree (`deps-are-libc-only`
+job: all features → exactly `libc` + `units-kit`; default features →
+`units-kit` only).
 
 ## Example
 

@@ -122,18 +122,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-14
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: all features → exactly one external edge (libc)
+      - name: all features → exactly libc + units-kit (estate leaf, zero transitive deps)
         run: |
           cargo tree --locked --all-features --edges normal,build --prefix none | sort -u > tree-all.txt
           cat tree-all.txt
           grep -Eq '^libc v[0-9]' tree-all.txt || { echo "::error::libc edge missing"; exit 1; }
-          foreign=$(grep -Ev '^(hw-kit|libc) v' tree-all.txt | wc -l)
+          foreign=$(grep -Ev '^(hw-kit|libc|units-kit) v' tree-all.txt | wc -l)
           [ "$foreign" -eq 0 ] || { echo "::error::$foreign non-libc external edge(s)"; exit 1; }
-      - name: default features → zero external edges
+      - name: default features → units-kit only
         run: |
           cargo tree --locked --edges normal,build --prefix none | sort -u > tree-default.txt
           cat tree-default.txt
-          foreign=$(grep -Ev '^hw-kit v' tree-default.txt | wc -l)
+          foreign=$(grep -Ev '^(hw-kit|units-kit) v' tree-default.txt | wc -l)
           [ "$foreign" -eq 0 ] || { echo "::error::default build pulls $foreign external edge(s)"; exit 1; }
 
   runner-check:
