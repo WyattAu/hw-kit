@@ -404,6 +404,7 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
     use super::*;
     use std::error::Error as _;
+    use units::bytes;
 
     // Raw Linux errno values (ABI-stable) — the `libc` feature is off in
     // the miri/default-feature test builds, and these tests must compile
@@ -595,7 +596,7 @@ mod tests {
         assert_eq!(
             HugetlbError::UnalignedLength {
                 len: 4096,
-                page: 2 * 1024 * 1024
+                page: 2 * bytes::MIB
             }
             .to_string(),
             "len 4096 is not a multiple of the hugepage size 2097152"

@@ -261,9 +261,10 @@ pub unsafe fn numa_bind_region(
 /// ```no_run
 /// use hw_kit::cpu::NodeId;
 /// use hw_kit::numa::alloc_on_node;
+/// use units::limits;
 ///
-/// let region = alloc_on_node(2 * 1024 * 1024, NodeId(0)).expect("bound to node 0");
-/// assert_eq!(region.len(), 2 * 1024 * 1024);
+/// let region = alloc_on_node(2 * limits::MIB, NodeId(0)).expect("bound to node 0");
+/// assert_eq!(region.len(), 2 * limits::MIB);
 /// // Drop = munmap.
 /// drop(region);
 /// ```

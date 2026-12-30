@@ -126,8 +126,9 @@ fn probe_pool(class: HugeSize) -> Result<Option<u64>, ()> {
 ///
 /// ```no_run
 /// use hw_kit::hugepage::{hugepage_reserve, HugeSize};
+/// use units::limits;
 ///
-/// match hugepage_reserve(2 * 1024 * 1024, HugeSize::Default2M) {
+/// match hugepage_reserve(2 * limits::MIB, HugeSize::Default2M) {
 ///     Ok(region) => println!("{} huge-backed bytes", region.len()),
 ///     // Exhaustion is typed — never a silent 4 KiB fallback.
 ///     Err(e) => eprintln!("hugepages unavailable: {e}"),

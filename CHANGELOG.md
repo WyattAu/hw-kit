@@ -3,6 +3,24 @@
 All notable changes to this project are documented here. Format: [Keep a
 Changelog](https://keepachangelog.com/): versions follow [semver](https://semver.org).
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- `units-kit = "0.2"` dependency: unit-scale constants now come from the
+  estate kit instead of re-derived literals at call sites — `2 *
+  limits::MIB` in the hugepage/NUMA doc examples, `2 * bytes::MIB` for
+  the `u64` `HugetlbError::UnalignedLength::page` field. Values are
+  bit-identical (`2_097_152`); one home for the scale. MSRV unchanged
+  (1.85).
+
+### Changed
+
+- **BREAKING (0.x)**: new dependency on `units-kit` (0.x minor bump per
+  estate convention). Follow-up for the repo owner: the
+  `deps-are-libc-only` CI job (REQ-HW-006) needs amending to admit
+  `units-kit` (`no_std`, zero dependencies of its own).
+
 ## [0.1.0] - 2026-10-03
 
 ### Added

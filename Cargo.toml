@@ -1,6 +1,6 @@
 [package]
 name = "hw-kit"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 description = "Hardware topology and control for Rust: CPU/NUMA discovery, core pinning, NUMA binding, hugepage reservation (Linux)"
@@ -20,6 +20,7 @@ tier = "L1"
 # CI asserts the tree with `deps-are-libc-only` (cargo tree) on top of the
 # cargo-deny bans shared workflow job.
 [dependencies]
+units-kit = "0.2"
 libc = { version = "0.2", optional = true, default-features = false }
 
 [dev-dependencies]
